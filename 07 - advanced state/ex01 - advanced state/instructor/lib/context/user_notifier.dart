@@ -28,6 +28,7 @@ class UserNotifier extends InheritedNotifier<User> { // an InheritedNotifier is 
 
     static User of(BuildContext context) {
       // 1. try to find an existing UserNotifier instance to work with
+      // we don't *need* a maybeOf method; the following line could just be replaced with what maybeOf returns
       final UserNotifier? userNotifier = maybeOf(context);
       // 2. throw an error if we don't find one
       if (userNotifier == null || userNotifier.notifier == null) {
