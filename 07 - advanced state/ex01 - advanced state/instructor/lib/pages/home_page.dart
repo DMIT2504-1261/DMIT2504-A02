@@ -5,10 +5,8 @@ import 'first_name_page.dart';
 import 'last_name_page.dart';
 
 class HomePage extends StatelessWidget {
-  HomePage({super.key}) : user = User('Jane', 'Doe'); // pass in a user with a default value
+  HomePage({super.key});
 
-  // if I want to pass something in a constructor, it has to be a field that exists on the class
-  final User user;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +23,7 @@ class HomePage extends StatelessWidget {
             ElevatedButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => FirstNamePage(user: user),
+                  builder: (context) => FirstNamePage(),
                 ),
               ),
               child: const Text('First Name Page'),
@@ -36,7 +34,7 @@ class HomePage extends StatelessWidget {
             ElevatedButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => LastNamePage(user: user),
+                  builder: (context) => LastNamePage(),
                 ),
               ),
               child: const Text('Last Name Page'),

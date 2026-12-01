@@ -13,6 +13,8 @@ void main() {
   // and generates those notifiers internally, on the fly, and type-inferred
   runApp(
     ChangeNotifierProvider(
+      // this is a valid way to create a type-inferred, 'gossip-enabled' instance of data with this library,
+      // but I'm creating User('Jane', 'Doe') here using this method just to have some intiial data (like I had before).
       create: (context) => User('Jane', 'Doe'),  // param 1: add instance to context & infer type for notifier
       child: const MainApp(),
     ),
